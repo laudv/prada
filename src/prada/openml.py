@@ -217,6 +217,7 @@ def _AmesHousing_transform_X_y(self, X, y):
                                     'SaleCondition'], drop_first=False)
     XX.drop(columns=["LotFrontage"], inplace=True) # too many missing
     XX.dropna(inplace=True)
+    y = y.loc[XX.index]  # drop the same rows from y, otherwise X and y are misaligned
     y = np.log(y)
     return XX, y
 AmesHousing = _create_openml("AmesHousing", 42165, Regression, {})
